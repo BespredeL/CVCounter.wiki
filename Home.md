@@ -236,4 +236,4 @@ http://127.0.0.1/counter_t_multi/{location_first}/{location_second}
 
 # Лицензия
 
-Проект распространяется под лицензией MIT. Подробности можно найти в файле [LICENSE](https://github.com/BespredeL/CVCounter/blob/master/LICENSE).
+Проект распространяется под лицензией AGPL-3.0. Подробности можно найти в файле [LICENSE](https://github.com/BespredeL/CVCounter/blob/master/LICENSE).
