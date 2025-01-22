@@ -12,6 +12,8 @@ This solution does not require additional client-side software and works on any 
 - Video view with recognition results
 - Text-only modes for simplicity and resource-saving
 - Dual counter display for monitoring entry and exit simultaneously
+- Viewing reports on calculations
+- Viewing system information
 
 ---
 
