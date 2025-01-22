@@ -74,6 +74,8 @@ This solution does not require additional client-side software and works on any 
 | `button_change_theme`        | Show theme change button                             | `true`                                     |
 | `button_fullscreen`          | Show fullscreen button                               | `true`                                     |
 | `button_backward`            | Show back button                                     | `false`                                    |
+| `button_save_capture`        | Show save capture button                             | `false`                                    |
+| `collapsed_keyboard`         | Show collapsed keyboard                              | `true`                                     |
 
 ## Server Parameters
 
@@ -111,7 +113,6 @@ This solution does not require additional client-side software and works on any 
 
 | Parameter                    | Description                                          | Default Value                              |
 |------------------------------|------------------------------------------------------|--------------------------------------------|
-| `video_path`                 | Path to video file or camera source                  | `""`                                       |
 | `video_show_scale`           | Video display scale on the page                      | `50`                                       |
 | `video_show_quality`         | Video display quality on the page                    | `50`                                       |
 | `video_fps`                  | Manual FPS setting                                   | `false`                                    |
@@ -161,13 +162,17 @@ This page displays the video feed along with counters showing the number of dete
 ```bash
 http://127.0.0.1/counter/{location}
 ```
+or
+```bash
+http://127.0.0.1/counter/{location}/video
+```
 
 ## Text View:
 This page shows only the counter values without video. It is suitable for low-resource devices or when a simple display of information is required.
 
 **URL:**
 ```bash
-http://127.0.0.1/counter_t/{location}
+http://127.0.0.1/counter/{location}/text
 ```
 
 ## Text View with Two Counters:
@@ -175,7 +180,7 @@ This view displays two counters simultaneously, which is helpful for monitoring 
 
 **URL:**
 ```bash
-http://127.0.0.1/counter_t_multi/{location_first}/{location_second}
+http://127.0.0.1/counter_dual/text/{location_first}/{location_second}
 ```
 
 ---
