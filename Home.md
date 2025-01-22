@@ -160,13 +160,17 @@ CVCounter — это мини-вебсайт, который позволяет 
 ```bash
 http://127.0.0.1/counter/{location}
 ```
+или
+```bash
+http://127.0.0.1/counter/{location}/video
+```
 
 ## Текстовый вид (Text View):
 На этой странице отображаются только значения счетчиков без видео. Этот режим подходит для устройств с низкими ресурсами или при необходимости простого отображения информации.
 
 **URL:**
 ```bash
-http://127.0.0.1/counter_t/{location}
+http://127.0.0.1/counter/{location}/text
 ```
 
 ## Текстовый вид с двумя счетчиками (Text View with Two Counters):
@@ -174,7 +178,7 @@ http://127.0.0.1/counter_t/{location}
 
 **URL:**
 ```bash
-http://127.0.0.1/counter_t_multi/{location_first}/{location_second}
+http://127.0.0.1/counter_dual/text/{location_first}/{location_second}
 ```
 
 ---
