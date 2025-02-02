@@ -115,10 +115,11 @@ This solution does not require additional client-side software and works on any 
 
 | Parameter                    | Description                                          | Default Value                              |
 |------------------------------|------------------------------------------------------|--------------------------------------------|
+| `model_type`                 | Model type                                           | `yolo`                                     |
+| `weights_path`               | Model path                                           | `yolo_cfg/models/yolov8n.pt`               |
 | `video_show_scale`           | Video display scale on the page                      | `50`                                       |
 | `video_show_quality`         | Video display quality on the page                    | `50`                                       |
 | `video_fps`                  | Manual FPS setting (0 - automatic)                   | `0`                                        |
-| `weights_path`               | Yolov8 model path                                    | `yolo_cfg/models/yolov8n.pt`               |
 | `confidence`                 | Confidence threshold                                 | `0.7`                                      |
 | `iou`                        | IOU threshold                                        | `0.7`                                      |
 | `device`                     | Compute device                                       | `0`                                        |
@@ -140,7 +141,8 @@ This solution does not require additional client-side software and works on any 
 | `video_show_scale`           | Video display scale on the page                      | `70`                                       |
 | `video_show_quality`         | Video display quality on the page                    | `30`                                       |
 | `video_fps`                  | Manual FPS setting (0 - automatic)                   | `0`                                        |
-| `weights_path`               | Yolov8 model path                                    | `yolo_cfg/models/yolov8n.pt`               |
+| `model_type`                 | Model type                                           | `yolo`                                     |
+| `weights_path`               | Model path                                           | `yolo_cfg/models/yolov8n.pt`               |
 | `confidence`                 | Confidence threshold                                 | `0.7`                                      |
 | `iou`                        | IOU threshold                                        | `0.7`                                      |
 | `device`                     | Compute device                                       | `0`                                        |
