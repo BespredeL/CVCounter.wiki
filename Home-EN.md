@@ -84,7 +84,7 @@ This solution does not require additional client-side software and works on any 
 | Parameter                    | Description                                          | Default Value                              |
 |------------------------------|------------------------------------------------------|--------------------------------------------|
 | `host`                       | Server address                                       | `0.0.0.0`                                  |
-| `port`                       | Server port                                          | `80`                                       |
+| `port`                       | Server port                                          | `8080`                                       |
 | `threaded`                   | Enable multithreading                                | `true`                                     |
 | `use_reloader`               | Enable reload mode                                   | `false`                                    |
 | `log_output`                 | Enable log output                                    | `true`                                     |
