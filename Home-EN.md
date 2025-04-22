@@ -17,47 +17,59 @@ This solution does not require additional client-side software and works on any 
 
 ---
 
-# Installation
+## Installation
 
-## Requirements:
-- **Language**: Python 3.8+
-- **Database**: MySQL, PostgreSQL or SQLite
-- **Dependencies**: See `requirements.txt` for the complete list
+### Method 1: Manual Installation
 
-## Installation Steps:
-1. Clone the project repository:
-    ```bash
-    git clone https://github.com/BespredeL/CVCounter.git
-    ```
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/BespredeL/CVCounter.git
+   ```
+2. **Navigate to the project directory:**
+   ```bash
+   cd CVCounter
+   ```
+3. **Install virtual environment:**
+   ```bash
+   python3 -m venv venv
+   ```
+4. **Activate virtual environment:**
+   - On Windows:
+     ```bash
+     .\venv\Scripts\activate
+     ```
+   - On Linux/Mac:
+     ```bash
+     source venv/bin/activate
+     ```
+5. **Install dependencies:**
+   ```bash
+   pip3 install -r requirements.txt
+   ```
+6. **Rename the configuration file:**
+   ```bash
+   mv config.example.json config.json
+   ```
+7. **Change the parameters in the configuration file, add your YOLO model.**
+8. **Run the application:**
+   ```bash
+   python app.py
+   ```
 
-2. Navigate to the project directory:
-    ```bash
-    cd CVCounter
-    ```
-3. Create and activate a virtual environment:
-    ```bash
-    python3 -m venv venv
-    source venv/bin/activate
-    ```
+### Method 2: Docker Installation
 
-4. Install the required dependencies:
-    ```bash
-    pip install -r requirements.txt
-    ```
-
-5. Configure the database:
-   - Create a database.
-   - Update the connection settings in the configuration file.
-
-6. Run the Flask application:
-    ```bash
-    python app.py
-    ```
-
-7. Open your browser and navigate to:
-    ```bash
-    http://127.0.0.1
-    ```
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/BespredeL/CVCounter.git
+   ```
+2. **Navigate to the project directory:**
+   ```bash
+   cd CVCounter
+   ```
+3. **Build and run using Docker Compose:**
+   ```bash
+   docker-compose up --build
+   ```
 
 ---
 
