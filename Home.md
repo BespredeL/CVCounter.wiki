@@ -17,48 +17,59 @@ CVCounter — это мини-вебсайт, который позволяет 
 
 ---
 
-# Установка
+## Установка
 
-## Требования:
-- **Язык**: Python 3.8+
-- **База данных**: MySQL, PostgreSQL или SQLite
-- **Зависимости**: см. `requirements.txt` для получения полного списка
+### Вариант 1: Ручная установка
 
-## Шаги установки:
-1. Клонируйте репозиторий проекта:
-    ```bash
-    git clone https://github.com/BespredeL/CVCounter.git
-    ```
+1. **Клонируйте репозиторий:**
+   ```bash
+   git clone https://github.com/BespredeL/CVCounter.git
+   ```
+2. **Перейдите в директорию проекта:**
+   ```bash
+   cd CVCounter
+   ```
+3. **Установите виртуальное окружение:**
+   ```bash
+   python3 -m venv venv
+   ```
+4. **Активируйте виртуальное окружение:**
+   - В Windows:
+     ```bash
+     .\venv\Scripts\activate
+     ```
+   - В Linux/Mac:
+     ```bash
+     source venv/bin/activate
+     ```
+5. **Установите зависимости:**
+   ```bash
+   pip3 install -r requirements.txt
+   ```
+6. **Переименуйте файл конфигурации:**
+   ```bash
+   mv config.example.json config.json
+   ```
+7. **Измените параметры в файле конфигурации, добавьте свою модель YOLO.**
+8. **Запустите приложение:**
+   ```bash
+   python app.py
+   ```
 
-2. Перейдите в директорию проекта:
-    ```bash
-    cd CVCounter
-    ```
-3. Создайте виртуальное окружение и активируйте его:
-    ```bash
-    python3 -m venv venv
-    source venv/bin/activate
-    ```
+### Вариант 2: Установка через Docker
 
-4. Установите необходимые зависимости:
-    ```bash
-    pip install -r requirements.txt
-    ```
-
-5. Настройте базу данных:
-   - Создайте базу данных
-   - Укажите настройки подключения в файле конфигурации
-
-6. Запустите Flask-приложение:
-    ```bash
-    python app.py
-    ```
-
-7. Откройте браузер и перейдите по адресу:
-    ```bash
-    http://127.0.0.1
-    ```
-
+1. **Клонируйте репозиторий:**
+   ```bash
+   git clone https://github.com/BespredeL/CVCounter.git
+   ```
+2. **Перейдите в директорию проекта:**
+   ```bash
+   cd CVCounter
+   ```
+3. **Соберите и запустите с помощью Docker Compose:**
+   ```bash
+   docker-compose up --build
+   ```
 ---
 
 # Настройка
