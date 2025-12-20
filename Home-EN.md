@@ -77,7 +77,7 @@ This solution does not require additional client-side software and works on any 
 
 **All primary configurations are stored in the config.json** file.
 
-## General Parameters
+## General Parameters `general`
 
 | Parameter                    | Description                                          | Default Value                              |
 |------------------------------|------------------------------------------------------|--------------------------------------------|
@@ -91,7 +91,7 @@ This solution does not require additional client-side software and works on any 
 | `button_save_capture`        | Show save capture button                             | `false`                                    |
 | `collapsed_keyboard`         | Show collapsed keyboard                              | `true`                                     |
 
-## Server Parameters
+## Server Parameters `server`
 
 | Parameter                    | Description                                          | Default Value                              |
 |------------------------------|------------------------------------------------------|--------------------------------------------|
@@ -102,20 +102,20 @@ This solution does not require additional client-side software and works on any 
 | `log_output`                 | Enable log output                                    | `true`                                     |
 | `socketio_key`               | SocketIO key                                         | `""`                                       |
 
-## User Parameters
+## User Parameters `users`
 
 | Parameter                    | Description                                          | Default Value                              |
 |------------------------------|------------------------------------------------------|--------------------------------------------|
 | `admin`                      | Login and password                                   | `admin:admin`                              |
 
-## Database
+## Database `db`
 
 | Parameter                    | Description                                          | Default Value                              |
 |------------------------------|------------------------------------------------------|--------------------------------------------|
 | `uri`                        | Database connection URI                              | `sqlite:///system/database.db`             |
 | `prefix`                     | Table prefix                                         | `""`                                       |
 
-## Form Parameters
+## Form Parameters `form`
 
 | Parameter                    | Description                                          | Default Value                              |
 |------------------------------|------------------------------------------------------|--------------------------------------------|
@@ -123,7 +123,7 @@ This solution does not require additional client-side software and works on any 
 | `correct_show`               | Show correction form                                 | `true`                                     |
 | `custom_fields`              | Configuration for custom fields                      | `[{"name": "field_one", "label": "Field One", "type": "text"}]` |
 
-## Default Detection Configuration
+## Default Detection Configuration `detection_default`
 
 | Parameter                    | Description                                          | Default Value                              |
 |------------------------------|------------------------------------------------------|--------------------------------------------|
@@ -141,7 +141,16 @@ This solution does not require additional client-side software and works on any 
 | `counting_area_color`        | Counting area color                                  | `[67, 211, 255]`                           |
 | `classes`                    | Detection classes                                    | `{}`                                       |
 
-## Detection Configurations
+## Default video recording configuration `detection_default`.`recording`
+
+| Parameter                    | Description                                          | Default Value                              |
+|------------------------------|------------------------------------------------------|--------------------------------------------|
+| `enable`                     | Enable recording                                     | `false`                                    |
+| `path`                       | Video saving path                                    | `yolo_cfg/saved_recordings`                |
+| `scale`                      | Video size (in percent)                              | `100`                                      |
+| `quality`                    | Video quality                                        | `80`                                       |
+
+## Detection Configurations `detections`.`cam_name`
 
 ### ExampleCam
 
