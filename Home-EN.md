@@ -150,7 +150,7 @@ This solution does not require additional client-side software and works on any 
 | `scale`                      | Video size (in percent)                              | `100`                                      |
 | `quality`                    | Video quality                                        | `80`                                       |
 
-## Detection Configurations `detections`.`cam_name`
+## Detection Configurations `detections`.`ExampleCam`
 
 ### ExampleCam
 
