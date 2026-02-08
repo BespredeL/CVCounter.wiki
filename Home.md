@@ -101,7 +101,7 @@ CVCounter — это мини-вебсайт, который позволяет 
 | `use_reloader`               | Включить режим перезагрузки                          | `false`                                    |
 | `log_output`                 | Включить вывод журнала                               | `true`                                     |
 | `socketio_key`               | SocketIO ключ                                        | `""`                                       |
-| `allowed_origins             | Разрешенный адрес для Access-Control-Allow-Origin    | `*`                                        |
+| `allowed_origins`            | Разрешенный адрес для Access-Control-Allow-Origin    | `*`                                        |
 
 ## Параметры пользователей `users`
 
