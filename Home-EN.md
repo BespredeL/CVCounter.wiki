@@ -83,6 +83,8 @@ This solution does not require additional client-side software and works on any 
 |------------------------------|------------------------------------------------------|--------------------------------------------|
 | `debug`                      | Enable debug mode                                    | `true`                                     |
 | `log_path`                   | Path to the log file                                 | `errors.log`                               |
+| `log_level`                  | Minimum log level                                    | `INFO`                                     |
+| `log_console`                | Enable logging to console                            | `false`                                    |
 | `default_language`           | Default language                                     | `ru`                                       |
 | `allow_unsafe_werkzeug`      | Allow unsafe operations in Werkzeug                  | `false`                                    |
 | `button_change_theme`        | Show theme change button                             | `true`                                     |
@@ -101,6 +103,7 @@ This solution does not require additional client-side software and works on any 
 | `use_reloader`               | Enable reload mode                                   | `false`                                    |
 | `log_output`                 | Enable log output                                    | `true`                                     |
 | `socketio_key`               | SocketIO key                                         | `""`                                       |
+| `allowed_origins             | Allowed address for Access-Control-Allow-Origin      | `*`                                        |
 
 ## User Parameters `users`
 
@@ -175,6 +178,10 @@ This solution does not require additional client-side software and works on any 
 | `dataset_create.enable`      | Enable dataset creation                              | `true`                                     |
 | `dataset_create.probability` | Probability of image saving (0.01–1)                 | `0.05`                                     |
 | `dataset_create.path`        | Path for saving dataset images                       | `yolo_cfg/saved_images/ExampleCam`         |
+| `recording.enable`           | Turn on recording                                    | `false`                                    |
+| `recording.path`             | Video save path                                      | `yolo_cfg/saved_recordings`                |
+| `recording.scale`            | Video size (in percent)                              | `100`                                      |
+| `recording.quality`          | Video quality                                        | `80`                                       |
 
 ---
 
