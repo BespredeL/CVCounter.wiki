@@ -103,7 +103,7 @@ This solution does not require additional client-side software and works on any 
 | `use_reloader`               | Enable reload mode                                   | `false`                                    |
 | `log_output`                 | Enable log output                                    | `true`                                     |
 | `socketio_key`               | SocketIO key                                         | `""`                                       |
-| `allowed_origins             | Allowed address for Access-Control-Allow-Origin      | `*`                                        |
+| `allowed_origins`            | Allowed address for Access-Control-Allow-Origin      | `*`                                        |
 
 ## User Parameters `users`
 
