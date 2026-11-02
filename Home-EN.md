@@ -301,17 +301,21 @@ Passwords are stored as scrypt hashes:
 | `uri` | SQLAlchemy database connection URI | `"sqlite:///config/database.sqlite"` |
 | `prefix` | Table prefix for database tables | `""` |
 
-### 6. `telemetry` — Optional Diagnostics
+### 6. `telemetry` — Diagnostics and Telemetry
 
 | Key | Description | Default |
 |---|---|---|
-| `enabled` | Automatic transmission of anonymized error reports | `false` |
+| `enabled` | Automatic transmission of pseudonymized error reports | `true` |
 | `endpoint` | HTTPS receiver endpoint URL | `"https://bespredel.name/api/cvcounter/telemetry"` |
 | `send_errors` | Send unhandled exceptions | `true` |
-| `send_usage` | Send anonymized system usage events | `true` |
-| `flush_interval_sec`| Interval for sending background telemetry batches (sec) | `300` |
-| `timeout_sec` | HTTP timeout for telemetry requests | `5` |
+| `send_usage` | Send pseudonymized system usage events (camera labels travel as stable aliases) | `true` |
+| `flush_interval_sec`| Interval for sending background telemetry batches (sec) | `3600` |
+| `max_batch_size` | Maximum events per HTTP request; also flushes early when the buffer fills | `200` |
+| `max_queue_size` | Maximum in-memory command queue size | `400` |
+| `error_dedup_sec` | Window that suppresses identical error reports (sec) | `600` |
+| `timeout_sec` | HTTP timeout for telemetry requests | `10` |
 | `hmac_secret` | Secret key for signing requests (`X-CVCounter-Signature`) | `""` |
+| `compress` | Gzip compression for telemetry batches | `true` |
 
 ### 7. `form` — Batch Form Custom Fields
 
@@ -339,7 +343,7 @@ Cameras configured under `detections` inherit missing values from `detection_def
 | `video_show_quality` | JPEG compression quality for stream frames (1–100) | `50` |
 | `video_fps` | Manual frame rate lock (0: match source) | `0` |
 | `video_reconnect_attempts` | Connection retry limit before entering error state | `5` |
-| `counting_areas` | Array of polygonal counting areas with BGR colors | `[{"points": [[0,0],[100,0],[100,100],[0,100]], "color": [67,211,255]}]` |
+| `counting_areas` | Array of polygonal counting areas with BGR colors and motion direction | `[{"points": [[0,0],[100,0],[100,100],[0,100]], "color": [67,211,255], "direction": "top_to_bottom"}]` |
 | `classes` | Class filter and custom labels for per-class counts | `{"0": "Carton", "1": "Pallet"}` |
 | `recording.enable` | Enable event-driven video recording | `false` |
 | `recording.path` | Destination directory for recorded clips | `"storage/saved_recordings"` |
@@ -374,8 +378,10 @@ Unified dashboard monitoring multiple lines simultaneously.
 ### 5. Interactive Zone Editor (`/counter/<location>/counting_area`)
 Visual polygon tool operating directly over a camera freeze-frame:
 - Create multiple polygons with distinct colors.
+- **Motion direction filtering:** 8 directional vectors (cardinal & diagonal) or "Any direction" per zone with $\pm 60^\circ$ angular cone acceptance and dynamic directional arrow overlay at zone center.
 - Add, drag, and delete polygon vertices.
 - Preset templates: "Full Frame", "Centered Rectangle".
+- Layout-independent keyboard shortcuts (RU/EN), Undo/Redo history (`Ctrl+Z`, `Ctrl+Y`).
 - Immediate bidirectional sync with `config.json`.
 
 ### 6. Reports & A4 Printing (`/reports`)
@@ -396,10 +402,11 @@ The `/datasets` suite provides end-to-end tooling for custom vision models:
    - Interval-based frame capture from active video feeds;
    - Extracting frames from event recordings.
 3. **Annotation:**
-   - Bounding box and segmentation polygon tools;
+   - Bounding box (`W`) and segmentation polygon (`P`) tools;
+   - Layout-independent keyboard shortcuts (RU/EN), frame stepping (`A`/`D` or `←`/`→`), Undo/Redo (`Ctrl+Z`, `Ctrl+Y`);
    - Persistent Track IDs and object attribute tags;
    - Quick "copy previous annotations" shortcut for high-frame-rate sequences;
-   - **Autolabeling:** Automated pre-annotation using standard foundation models;
+   - **Autolabeling:** Automated pre-annotation using standard foundation models (`Ctrl+A`);
    - **Active Learning:** Prioritizing uncertain frames to maximize training efficiency.
 4. **Model Training:**
    - Select base models (YOLO11, YOLOv8, etc.);
